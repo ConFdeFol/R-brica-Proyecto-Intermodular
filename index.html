@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Evaluación de Proyectos - Rúbrica Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .grade-radio:checked + label {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #2563eb;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="bg-white rounded-2xl shadow-sm p-6 mb-8 border border-slate-200">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Evaluación Proyecto Fin de Ciclo</h1>
+                    <p class="text-slate-500">Ciclo Formativo - Convocatoria 2025/2026</p>
+                </div>
+                <div class="flex gap-4">
+                    <input type="text" id="studentName" placeholder="Nombre del Alumno/a" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    <div id="finalScoreBadge" class="bg-slate-100 text-slate-800 px-6 py-2 rounded-full font-bold text-xl border border-slate-200">
+                        Nota: <span id="totalGrade">0.0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <form id="rubricForm">
+            <!-- SECCIÓN 1: MEMORIA (30%) -->
+            <section class="mb-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg"><i class="fas fa-book"></i></div>
+                    <h2 class="text-2xl font-bold text-slate-800">1. Memoria del Proyecto (30%)</h2>
+                </div>
+                
+                <div class="grid gap-6">
+                    <!-- Análisis del Contexto -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-lg text-blue-700 mb-4">Análisis del Contexto</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-6 gap-2">
+                            <label class="cursor-pointer text-center">
+                                <input type="radio" name="mem_contexto" value="0" class="hidden grade-radio" checked>
+                                <div class="p-3 border rounded-lg text-sm hover:bg-slate-50 transition">0<br><span class="text-[10px]">No analiza</span></div>
+                            </label>
+                            <label class="cursor-pointer text-center">
+                                <input type="radio" name="mem_contexto" value="2" class="hidden grade-radio">
+                                <div class="p-3 border rounded-lg text-sm hover:bg-slate-50 transition">2<br><span class="text-[10px]">Sin análisis</span></div>
+                            </label>
+                            <label class="cursor-pointer text-center">
+                                <input type="radio" name="mem_contexto" value="4" class="hidden grade-radio">
+                                <div class="p-3 border rounded-lg text-sm hover:bg-slate-50 transition">4<br><span class="text-[10px]">Superficial</span></div>
+                            </label>
+                            <label class="cursor-pointer text-center">
+                                <input type="radio" name="mem_contexto" value="6" class="hidden grade-radio">
+                                <div class="p-3 border rounded-lg text-sm hover:bg-slate-50 transition">6<br><span class="text-[10px]">Analiza Sector</span></div>
+                            </label>
+                            <label class="cursor-pointer text-center">
+                                <input type="radio" name="mem_contexto" value="8" class="hidden grade-radio">
+                                <div class="p-3 border rounded-lg text-sm hover:bg-slate-50 transition">8<br><span class="text-[10px]">Identifica Nec.</span></div>
+                            </label>
+                            <label class="cursor-pointer text-center">
+                                <input type="radio" name="mem_contexto" value="10" class="hidden grade-radio">
+                                <div class="p-3 border rounded-lg text-sm hover:bg-slate-50 transition">10<br><span class="text-[10px]">Fiscal/TIC</span></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Diseño -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-lg text-blue-700 mb-4">Diseño del Proyecto</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-6 gap-2">
+                            <input type="radio" name="mem_diseno" value="0" class="hidden grade-radio" checked id="d0"><label for="d0" class="p-3 border rounded-lg text-sm text-center cursor-pointer">0</label>
+                            <input type="radio" name="mem_diseno" value="2" class="hidden grade-radio" id="d2"><label for="d2" class="p-3 border rounded-lg text-sm text-center cursor-pointer">2</label>
+                            <input type="radio" name="mem_diseno" value="4" class="hidden grade-radio" id="d4"><label for="d4" class="p-3 border rounded-lg text-sm text-center cursor-pointer">4</label>
+                            <input type="radio" name="mem_diseno" value="6" class="hidden grade-radio" id="d6"><label for="d6" class="p-3 border rounded-lg text-sm text-center cursor-pointer">6</label>
+                            <input type="radio" name="mem_diseno" value="8" class="hidden grade-radio" id="d8"><label for="d8" class="p-3 border rounded-lg text-sm text-center cursor-pointer">8</label>
+                            <input type="radio" name="mem_diseno" value="10" class="hidden grade-radio" id="d10"><label for="d10" class="p-3 border rounded-lg text-sm text-center cursor-pointer">10</label>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                            <h3 class="font-semibold text-lg text-blue-700 mb-4">Org. de la Ejecución</h3>
+                            <select name="mem_org" class="w-full p-3 border rounded-lg bg-slate-50">
+                                <option value="0">0 - No preparado</option>
+                                <option value="2">2 - Improvisado</option>
+                                <option value="4">4 - Poco preciso</option>
+                                <option value="6">6 - Realizable con doc.</option>
+                                <option value="8">8 - Temporalizado y RRHH</option>
+                                <option value="10">10 - Innovación / TIC</option>
+                            </select>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                            <h3 class="font-semibold text-lg text-blue-700 mb-4">Evaluación</h3>
+                            <select name="mem_eval" class="w-full p-3 border rounded-lg bg-slate-50">
+                                <option value="0">0 - No evaluado</option>
+                                <option value="2">2 - Insuficiente</option>
+                                <option value="4">4 - Poco eficaz</option>
+                                <option value="6">6 - Adecuado</option>
+                                <option value="8">8 - Con plazos y seguimiento</option>
+                                <option value="10">10 - Alta eficacia e imparcial</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: EJECUCIÓN (40%) -->
+            <section class="mb-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-emerald-600 text-white p-2 rounded-lg"><i class="fas fa-cogs"></i></div>
+                    <h2 class="text-2xl font-bold text-slate-800">2. Ejecución del Proyecto (40%)</h2>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                    <input type="range" name="ejec_nota" min="0" max="10" step="2" value="0" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                    <div class="flex justify-between mt-4 text-xs font-medium text-slate-500">
+                        <span>0 (No ejecutado)</span>
+                        <span>2 (Def. Graves)</span>
+                        <span>4 (Def. Técnicas)</span>
+                        <span>6 (Básico)</span>
+                        <span>8 (Dominio)</span>
+                        <span>10 (Profesional)</span>
+                    </div>
+                    <div class="text-center mt-6">
+                        <span class="text-3xl font-bold text-emerald-600" id="ejecValDisplay">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: EXPOSICIÓN (30%) -->
+            <section class="mb-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-purple-600 text-white p-2 rounded-lg"><i class="fas fa-comment-dots"></i></div>
+                    <h2 class="text-2xl font-bold text-slate-800">3. Exposición Oral (30%)</h2>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Organización -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200">
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Organización</label>
+                        <select name="exp_org" class="w-full p-2 border rounded-md text-sm">
+                            <option value="0">0 - No presentado</option>
+                            <option value="2">2 - Desordenada</option>
+                            <option value="4">4 - Poco eficaz</option>
+                            <option value="6">6 - Intro/Des/Concl</option>
+                            <option value="8">8 - Ordenada + TIC</option>
+                            <option value="10">10 - Síntesis y Eficacia</option>
+                        </select>
+                    </div>
+                    <!-- Dominio -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200">
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Dominio Tema</label>
+                        <select name="exp_dom" class="w-full p-2 border rounded-md text-sm">
+                            <option value="0">0 - No presentado</option>
+                            <option value="2">2 - Superficial</option>
+                            <option value="4">4 - Sin rigor</option>
+                            <option value="6">6 - Conocimiento adecuado</option>
+                            <option value="8">8 - Profundo</option>
+                            <option value="10">10 - Rigor y Precisión</option>
+                        </select>
+                    </div>
+                    <!-- Lingüística -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200">
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Corrección Ling.</label>
+                        <select name="exp_ling" class="w-full p-2 border rounded-md text-sm">
+                            <option value="0">0 - No presentado</option>
+                            <option value="2">2 - Errores claros</option>
+                            <option value="4">4 - Léxico limitado</option>
+                            <option value="6">6 - Corrección</option>
+                            <option value="8">8 - Léxico adecuado</option>
+                            <option value="10">10 - Dominio y Variedad</option>
+                        </select>
+                    </div>
+                    <!-- Eficacia -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200">
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Eficacia Com.</label>
+                        <select name="exp_efic" class="w-full p-2 border rounded-md text-sm">
+                            <option value="0">0 - No presentado</option>
+                            <option value="2">2 - Tediosa</option>
+                            <option value="4">4 - Sin interés</option>
+                            <option value="6">6 - TIC apoyo</option>
+                            <option value="8">8 - Amena / Precisa</option>
+                            <option value="10">10 - Convincente / Fluida</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Botones de Acción -->
+            <div class="flex flex-col md:flex-row gap-4 mb-20">
+                <button type="button" onclick="calculateAll()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all transform hover:-translate-y-1">
+                    <i class="fas fa-calculator mr-2"></i> Calcular Calificación Final
+                </button>
+                <button type="button" onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 px-8 rounded-xl shadow-lg transition-all">
+                    <i class="fas fa-file-pdf mr-2"></i> Imprimir Informe
+                </button>
+            </div>
+        </form>
+
+        <!-- Informe de Contratación (Modal-like) -->
+        <div id="reportCard" class="hidden bg-white border-2 border-slate-300 rounded-3xl p-8 mb-10 shadow-2xl relative overflow-hidden">
+            <div id="statusRibbon" class="absolute top-0 right-0 px-12 py-2 rotate-45 translate-x-10 translate-y-4 text-white font-bold uppercase tracking-widest">
+                APTO
+            </div>
+            <h2 class="text-3xl font-black text-slate-800 mb-6 border-b pb-4">INFORME DE CONTRATACIÓN</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <p class="text-slate-500 uppercase text-xs font-bold tracking-widest mb-1">Candidato/a</p>
+                    <p id="repName" class="text-2xl font-bold text-slate-800">-</p>
+                    
+                    <div class="mt-6 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-600">Media Memoria (30%)</span>
+                            <span id="repMem" class="font-mono font-bold">0.0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-600">Nota Ejecución (40%)</span>
+                            <span id="repEjec" class="font-mono font-bold">0.0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-600">Media Exposición (30%)</span>
+                            <span id="repExp" class="font-mono font-bold">0.0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center items-center bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                    <p class="text-slate-500 uppercase text-xs font-bold mb-2">Puntuación Final</p>
+                    <div id="repTotal" class="text-6xl font-black text-blue-600">0.0</div>
+                    <div id="repStatus" class="mt-4 text-xl font-bold">CALCULANDO...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('rubricForm');
+        const rangeEjec = document.querySelector('input[name="ejec_nota"]');
+        const ejecDisplay = document.getElementById('ejecValDisplay');
+
+        // Actualizar el valor visual del slider de ejecución
+        rangeEjec.addEventListener('input', (e) => {
+            ejecDisplay.textContent = e.target.value;
+        });
+
+        function calculateAll() {
+            const formData = new FormData(form);
+            
+            // 1. Memoria (Media de 4 items)
+            const m1 = parseFloat(formData.get('mem_contexto') || 0);
+            const m2 = parseFloat(formData.get('mem_diseno') || 0);
+            const m3 = parseFloat(formData.get('mem_org') || 0);
+            const m4 = parseFloat(formData.get('mem_eval') || 0);
+            const mediaMemoria = (m1 + m2 + m3 + m4) / 4;
+
+            // 2. Ejecución (Valor directo)
+            const notaEjecucion = parseFloat(formData.get('ejec_nota') || 0);
+
+            // 3. Exposición (Media de 4 items)
+            const e1 = parseFloat(formData.get('exp_org') || 0);
+            const e2 = parseFloat(formData.get('exp_dom') || 0);
+            const e3 = parseFloat(formData.get('exp_ling') || 0);
+            const e4 = parseFloat(formData.get('exp_efic') || 0);
+            const mediaExposicion = (e1 + e2 + e3 + e4) / 4;
+
+            // CÁLCULO FINAL PESADO
+            // Nota = (Mem * 0.3) + (Ejec * 0.4) + (Exp * 0.3)
+            const notaFinal = (mediaMemoria * 0.3) + (notaEjecucion * 0.4) + (mediaExposicion * 0.3);
+
+            // Mostrar Resultados
+            document.getElementById('totalGrade').textContent = notaFinal.toFixed(2);
+            
+            // Llenar Informe
+            document.getElementById('reportCard').classList.remove('hidden');
+            document.getElementById('repName').textContent = document.getElementById('studentName').value || "Nombre no especificado";
+            document.getElementById('repMem').textContent = mediaMemoria.toFixed(2);
+            document.getElementById('repEjec').textContent = notaEjecucion.toFixed(2);
+            document.getElementById('repExp').textContent = mediaExposicion.toFixed(2);
+            document.getElementById('repTotal').textContent = notaFinal.toFixed(2);
+
+            const statusRibbon = document.getElementById('statusRibbon');
+            const repStatus = document.getElementById('repStatus');
+            const repTotalDisplay = document.getElementById('repTotal');
+
+            if (notaFinal >= 5) {
+                statusRibbon.textContent = "APTO";
+                statusRibbon.className = "absolute top-0 right-0 px-12 py-2 rotate-45 translate-x-10 translate-y-4 text-white font-bold uppercase tracking-widest bg-emerald-500";
+                repStatus.textContent = "CONTRATACIÓN RECOMENDADA";
+                repStatus.className = "mt-4 text-xl font-bold text-emerald-600";
+                repTotalDisplay.className = "text-6xl font-black text-emerald-600";
+            } else {
+                statusRibbon.textContent = "NO APTO";
+                statusRibbon.className = "absolute top-0 right-0 px-12 py-2 rotate-45 translate-x-10 translate-y-4 text-white font-bold uppercase tracking-widest bg-red-500";
+                repStatus.textContent = "CAPACITACIÓN INSUFICIENTE";
+                repStatus.className = "mt-4 text-xl font-bold text-red-600";
+                repTotalDisplay.className = "text-6xl font-black text-red-600";
+            }
+
+            // Scroll suave al informe
+            document.getElementById('reportCard').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
